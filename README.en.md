@@ -1,4 +1,4 @@
-[🇧🇷 Leia em Português](README.md)
+[🇧🇷 Leia em Português](README.pt-br.md)
 
 # InternYo
 A fullstack application for managing job applications. Built to centralize and organize the hiring process, allowing you to register, track, and update the status of each position in one place.
