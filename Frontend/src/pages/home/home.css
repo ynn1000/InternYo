@@ -1,0 +1,131 @@
+.container {
+  margin-top: 200px;
+}
+
+.nav {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+
+    height: 130px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px;
+    background-color: #3b82f6;
+}
+
+.nav-buttons, .auth-buttons {
+  padding: 10px;
+  margin-left: auto;
+  height: 50px;
+  display: flex;
+  gap: 10px;
+}
+
+.nav-btn {
+  font-size: 21px;
+  color: aliceblue;
+  background-color: #3b82f6;
+  border: none;
+  border-radius: 24px;
+  width: 220px;
+  height: 50px;
+}
+
+.auth-btn {
+  font-size: 21px;
+  background-color: #ffffff;
+  border: none;
+  border-radius: 24px;
+  width: 150px;
+  height: 50px;
+}
+
+.nav-btn:hover, .auth-btn:hover {
+  filter: brightness(1.1);
+}
+
+h1 {
+    color: rgb(255, 255, 255);
+    font-size: 3.5rem;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    justify-content: center;
+    max-width: 1200px;
+    margin-left: 160px;
+}
+
+.btn-icon {
+  width: 70px;
+  height: 70px;
+
+  border-radius: 50%;
+  border: none;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #3b82f6;
+  cursor: pointer;
+}
+
+.btn-icon img {
+  width: 40px;
+  height: 40px;
+}
+
+.sidebar-left {
+  position: fixed;
+  top: 130px;
+  left: 20px;
+  width: 100px; 
+  height: 100vh;
+}
+
+.sidebar-right {
+  position: fixed;
+  top: 130px;
+  right: 20px;
+  width: 100px; 
+  height: 100vh;
+}
+
+.btn-icon {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  left: 16px; 
+}
+
+.btn-icon:nth-child(1) { top: 20px; }
+.btn-icon:nth-child(2) { top: 100px; }
+.btn-icon:nth-child(3) { top: 180px; }
+.btn-icon:nth-child(4) { top: 260px; }
+.btn-icon:nth-child(5) { top: 340px; }
+.btn-icon:nth-child(6) { top: 420px; }
+.btn-icon:nth-child(7) { top: 500px; }
+
+.toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    border-radius: 8px;
+    color: white;
+}
+
+.success {
+    background-color: green;
+}
+
+.error {
+    background-color: red;
+}
