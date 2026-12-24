@@ -46,10 +46,10 @@ export function Login(){
                 
 
                 <button>
-                    Entrar
+                    Login
                 </button>
                 <p>não possui uma conta?</p><Link to="/auth/register">Clique aqui!</Link>
             </form>
         </div>
     )
-}
+} 

@@ -29,6 +29,7 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity login(@RequestBody @Valid AuthRequestDTO dados){
+
         var usernamePassword = new UsernamePasswordAuthenticationToken(dados.email(), dados.senha());
         var auth = this.authenticationManager.authenticate(usernamePassword);
         var token = tokenService.gerarToken((Usuario) auth.getPrincipal());

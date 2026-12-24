@@ -27,7 +27,7 @@ export function DetailModal({onClose, titulo, empresa, data, tipo, area, descric
                         <p>Status: {status}</p>
                         <p>Aplicado em: {data}</p>
                     </div>
-                    <p>{descricao}</p>
+                    <p className={styles.descricao}>{descricao}</p>
                 </div> 
             </div>
         </div>

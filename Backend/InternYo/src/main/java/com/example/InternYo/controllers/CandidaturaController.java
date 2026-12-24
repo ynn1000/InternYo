@@ -38,8 +38,6 @@ public class CandidaturaController {
         var candidatura = new Candidatura(dados);
         candidatura.setUsuario(usuario);
 
-        System.out.println("tipo recebido: " + dados.tipo());
-        System.out.println("candidatura tipo: " + candidatura.getTipo());
         candidaturaRepository.save(candidatura);
         return new ResponseEntity(HttpStatus.CREATED);
     }
