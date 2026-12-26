@@ -1,11 +1,14 @@
 import axios from 'axios'
 import React, {useState} from 'react'
 import { Link } from 'react-router-dom'
+import internyoGrid from '../../../../util/assets/internyogrid.svg'
+import './register.css'
 
 export function Register(){
     const [nome, setNome] = useState("")
     const [email, setEmail] = useState("")
     const [senha, setSenha] = useState("")
+    const [mostrarSenha, setMostrarSenha] = useState(false)
     const [erro, setErro] = useState("")
 
     const handleRegister =  async (e : React.FormEvent) => {
@@ -22,55 +25,89 @@ export function Register(){
 
             window.location.href = "/home"
         } 
-        catch(error : any){
-            if(error.response.status === 409){
-                setEmail("") 
-                setErro("Email já em uso")
-            }
-            if(error.response.status === 400){ 
-                setErro("Email e/ou senha inválido(s)")
-            }
+        catch(error: unknown){
+            console.error(error)
+            setEmail("")
+            setErro("Email e/ou senha inválido(s)")
         } 
         
     }
 
     return(
-        <div>
-            <h1>COMECE A ORGANIZAR SEU FUTURO AQUI</h1>
-            <form onSubmit={handleRegister}>
-                <input 
-                    type="text" 
-                    placeholder="Nome"
-                    value={nome}
-                    onChange={(e) => {
-                        setNome(e.target.value)
-                        setErro("")
-                    }}
-                />
-                <input 
-                    type="text" 
-                    placeholder="email"
-                    value={email}
-                    onChange={(e) => {
-                        setEmail(e.target.value)
-                        setErro("")
-                    }}
-                />
-                <input 
-                    type="password"
-                    placeholder="Senha" 
-                    value={senha}
-                    onChange={(e) => {
-                        setSenha(e.target.value)
-                        setErro("")
-                    }}   
-                />
+        <main className="register-page">
+            <section
+                className="register-artwork"
+                aria-hidden="true"
+                style={{ backgroundImage: `url("${internyoGrid}")` }}
+            />
 
-                {erro && <p>{erro}</p>}
+            <section className="register-panel">
+                <div className="register-content">
+                    <h1>Crie sua conta</h1>
+                    <form className="register-form" onSubmit={handleRegister}>
+                        <label className="register-sr-only" htmlFor="register-name">Nome</label>
+                        <input
+                            id="register-name"
+                            type="text"
+                            placeholder="Nome"
+                            autoComplete="name"
+                            value={nome}
+                            onChange={(e) => {
+                                setNome(e.target.value)
+                                setErro("")
+                            }}
+                        />
 
-                <button type="submit">Registrar</button>
-                <p>Já possui uma conta?</p><Link to="/auth/login">Clique aqui!</Link>
-            </form>
-        </div>
+                        <label className="register-sr-only" htmlFor="register-email">Email</label>
+                        <input
+                            id="register-email"
+                            type="text"
+                            placeholder="Email"
+                            autoComplete="email"
+                            value={email}
+                            onChange={(e) => {
+                                setEmail(e.target.value)
+                                setErro("")
+                            }}
+                        />
+
+                        <label className="register-sr-only" htmlFor="register-password">Senha</label>
+                        <div className="register-password-field">
+                            <input
+                                id="register-password"
+                                type={mostrarSenha ? "text" : "password"}
+                                placeholder="Senha"
+                                autoComplete="new-password"
+                                value={senha}
+                                onChange={(e) => {
+                                    setSenha(e.target.value)
+                                    setErro("")
+                                }}
+                            />
+                            <button
+                                className="register-password-toggle"
+                                type="button"
+                                aria-label={mostrarSenha ? "Ocultar senha" : "Mostrar senha"}
+                                aria-pressed={mostrarSenha}
+                                onClick={() => setMostrarSenha(!mostrarSenha)}
+                            >
+                                <svg aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M2.5 12s3.2-6 9.5-6 9.5 6 9.5 6-3.2 6-9.5 6-9.5-6-9.5-6Z" />
+                                    <circle cx="12" cy="12" r="2.7" />
+                                </svg>
+                            </button>
+                        </div>
+
+                        {erro && <p className="register-error" role="alert">{erro}</p>}
+
+                        <button className="register-submit" type="submit">Registrar</button>
+                        <p className="register-login-prompt">
+                            Já possui uma conta?
+                            <Link to="/auth/login">Clique aqui!</Link>
+                        </p>
+                    </form>
+                </div>
+            </section>
+        </main>
     )
 }
