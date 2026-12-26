@@ -1,4 +1,6 @@
-package com.example.InternYo.dom.usuario;
+package com.example.InternYo.dom.usuario.dtos;
+
+import com.example.InternYo.dom.usuario.Usuario;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

@@ -1,5 +1,6 @@
 package com.example.InternYo.dom.candidatura;
 
+import com.example.InternYo.dom.candidatura.dtos.CandidaturaUpdateDTO;
 import com.example.InternYo.dom.usuario.Usuario;
 import jakarta.persistence.*;
 import lombok.Data;

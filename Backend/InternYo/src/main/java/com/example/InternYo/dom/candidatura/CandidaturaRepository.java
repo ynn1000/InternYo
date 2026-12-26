@@ -1,6 +1,5 @@
-package com.example.InternYo.repositories;
+package com.example.InternYo.dom.candidatura;
 
-import com.example.InternYo.dom.candidatura.Candidatura;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 

@@ -1,4 +1,6 @@
-package com.example.InternYo.dom.candidatura;
+package com.example.InternYo.dom.candidatura.dtos;
+
+import com.example.InternYo.dom.candidatura.Candidatura;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

@@ -1,6 +1,5 @@
-package com.example.InternYo.repositories;
+package com.example.InternYo.dom.usuario;
 
-import com.example.InternYo.dom.usuario.Usuario;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Repository;

@@ -1,4 +1,4 @@
-package com.example.InternYo.dom.usuario;
+package com.example.InternYo.dom.usuario.enums;
 
 public enum UsuarioRole {
     ADMIN("admin"),

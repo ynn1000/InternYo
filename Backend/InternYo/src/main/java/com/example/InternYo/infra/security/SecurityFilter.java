@@ -1,6 +1,6 @@
 package com.example.InternYo.infra.security;
 
-import com.example.InternYo.repositories.UsuarioRepository;
+import com.example.InternYo.dom.usuario.UsuarioRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;

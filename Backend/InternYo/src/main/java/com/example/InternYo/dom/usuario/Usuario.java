@@ -1,5 +1,7 @@
 package com.example.InternYo.dom.usuario;
 
+import com.example.InternYo.dom.usuario.dtos.UsuarioCreateDTO;
+import com.example.InternYo.dom.usuario.enums.UsuarioRole;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.jspecify.annotations.Nullable;
