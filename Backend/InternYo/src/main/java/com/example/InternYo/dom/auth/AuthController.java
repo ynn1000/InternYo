@@ -1,13 +1,11 @@
 package com.example.InternYo.dom.auth;
 
-import com.example.InternYo.dom.usuario.*;
+import com.example.InternYo.dom.auth.dtos.AuthRequestDTO;
+import com.example.InternYo.dom.auth.dtos.AuthResponseDTO;
 import com.example.InternYo.dom.usuario.dtos.UsuarioCreateDTO;
-import com.example.InternYo.infra.security.TokenService;
-import com.example.InternYo.dom.usuario.UsuarioRepository;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;

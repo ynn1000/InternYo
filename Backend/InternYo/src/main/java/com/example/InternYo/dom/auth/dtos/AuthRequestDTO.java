@@ -1,4 +1,4 @@
-package com.example.InternYo.dom.auth;
+package com.example.InternYo.dom.auth.dtos;
 
 import jakarta.validation.constraints.NotBlank;
 

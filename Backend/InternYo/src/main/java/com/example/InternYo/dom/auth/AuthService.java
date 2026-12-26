@@ -1,11 +1,12 @@
 package com.example.InternYo.dom.auth;
 
+import com.example.InternYo.dom.auth.dtos.AuthRequestDTO;
+import com.example.InternYo.dom.auth.dtos.AuthResponseDTO;
 import com.example.InternYo.dom.usuario.Usuario;
 import com.example.InternYo.dom.usuario.UsuarioRepository;
 import com.example.InternYo.dom.usuario.dtos.UsuarioCreateDTO;
 import com.example.InternYo.dom.usuario.enums.UsuarioRole;
 import com.example.InternYo.infra.security.TokenService;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.userdetails.UserDetails;
