@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { Card } from "../../components/Card/Card";
-import { CreateModal } from "../../components/CreateModal/CreateModal";
+import { Card } from "../../components/UI/Card/Card";
+import { CreateModal } from "../../components/UI/CreateModal/CreateModal";
 import type { candidaturaData } from "../../interfaces/candidaturaData";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import "./home.css"
 import { statusMap } from "../../util/statusMap";
-import { DetailModal } from "../../components/detailModal/DetailModal";
-import { EditModal } from "../../components/EditModal/EditModal";
+import { DetailModal } from "../../components/UI/detailModal/DetailModal";
+import { EditModal } from "../../components/UI/EditModal/EditModal";
 import { tipoMap } from "../../util/tipoMap";
 
 

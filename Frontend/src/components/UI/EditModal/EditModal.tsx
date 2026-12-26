@@ -1,9 +1,9 @@
 import axios from "axios"
 import { useState } from "react"
 import styles from "./EditModal.module.css"
-import type { candidaturaData } from "../../interfaces/candidaturaData";
+import type { candidaturaData } from "../../../interfaces/candidaturaData";
 import { ConfirmPopup } from "../ConfirmPopup/ConfirmPopup";
-import { statusMap } from "../../util/statusMap";
+import { statusMap } from "../../../util/statusMap";
 
 interface EditModalProps {
     onClose: () => void;

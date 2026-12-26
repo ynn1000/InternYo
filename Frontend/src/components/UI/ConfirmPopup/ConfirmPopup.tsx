@@ -1,5 +1,5 @@
 import axios from "axios"
-import type { candidaturaData } from "../../interfaces/candidaturaData"
+import type { candidaturaData } from "../../../interfaces/candidaturaData"
 import styles from "./ConfirmPopup.module.css"
 
 interface ConfirmPopupProps {
