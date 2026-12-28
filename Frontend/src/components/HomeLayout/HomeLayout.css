@@ -1,8 +1,8 @@
 .home-layout {
   --home-blue: #114dbb;
   --home-orange: #ee6c4d;
-  --sidebar-width: clamp(170px, 20vw, 260px);
-  --topbar-height: clamp(72px, 7.5vw, 96px);
+  --sidebar-width: clamp(190px, 20vw, 260px);
+  --topbar-height: clamp(60px, 7.5vw, 96px);
 
   display: grid;
   width: 100%;
@@ -114,6 +114,27 @@ body:has(.home-layout) {
   grid-column: 2;
   grid-row: 2;
   overflow: auto;
+  background: #fff;
+  scrollbar-color: var(--home-orange) #fff;
+  scrollbar-width: thin;
+}
+
+.home-layout-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.home-layout-content::-webkit-scrollbar-track {
+  border: 1px solid #171717;
+  background: #fff;
+}
+
+.home-layout-content::-webkit-scrollbar-thumb {
+  border: 1px solid #171717;
+  border-radius: 0;
+  background: var(--home-orange);
+}
+
+.home-layout-content::-webkit-scrollbar-corner {
   background: #fff;
 }
 

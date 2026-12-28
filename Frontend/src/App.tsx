@@ -1,11 +1,11 @@
 import {Login} from './pages/login'
 import {Register} from './pages/register'
-import {Home} from './pages/home'
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom'
 import { Candidaturas } from './components/Candidaturas/Candidaturas'
+import { HomeLayout } from './components/HomeLayout/HomeLayout'
 
 const router = createBrowserRouter([
-  {path:'/home', element: <Home />,
+  {path:'/home', element: <HomeLayout />,
     children:[
       {index: true, element: <Navigate to="candidaturas" replace />},
       {path: "candidaturas", element: <Candidaturas/>}

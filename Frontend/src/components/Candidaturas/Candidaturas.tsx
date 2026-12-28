@@ -1,8 +1,11 @@
 import axios from "axios"
 import { useCallback, useEffect, useState } from "react"
+import { useOutletContext } from "react-router-dom"
 import { Card } from "../../components/UI/Card/Card"
+import { CreateModal } from "../../components/UI/CreateModal/CreateModal"
 import { DetailModal } from "../UI/detailModal/DetailModal"
 import type { candidaturaData } from "../../interfaces/candidaturaData"
+import type { HomeLayoutOutletContext } from "../HomeLayout/HomeLayout"
 import { statusMap } from "../../util/statusMap"
 import { tipoMap } from "../../util/tipoMap"
 import { EditModal } from "../UI/EditModal/EditModal"
@@ -25,6 +28,7 @@ async function fetchCandidaturas(): Promise<candidaturaData[]> {
 }
 
 export function Candidaturas(){
+    const { isCreateModalOpen, closeCreateModal } = useOutletContext<HomeLayoutOutletContext>()
     const [data, setData] = useState<candidaturaData[]>([])
     const [activeModal, setActiveModal] = useState<"detail" | "edit" | null>(null)
     const [selectedCandidatura, setSelectedCandidatura] = useState<candidaturaData | null>(null)
@@ -113,6 +117,14 @@ export function Candidaturas(){
                         />
                     ))}
             </div>
+
+            {isCreateModalOpen && (
+                <CreateModal
+                    onClose={closeCreateModal}
+                    onCreate={loadCandidaturas}
+                    showToast={showToast}
+                />
+            )}
 
             {activeModal === "detail" && selectedCandidatura && (
                 <DetailModal

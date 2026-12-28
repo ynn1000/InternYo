@@ -9,27 +9,21 @@ import com.example.InternYo.dom.usuario.enums.UsuarioRole;
 import com.example.InternYo.infra.security.TokenService;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
-import org.springframework.security.core.userdetails.UserDetails;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
-import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
-public class AuthService implements UserDetailsService {
-    UsuarioRepository usuarioRepository;
-    private AuthenticationManager authenticationManager;
-    private TokenService tokenService;
+public class AuthService {
+    private final UsuarioRepository usuarioRepository;
+    private final AuthenticationManager authenticationManager;
+    private final TokenService tokenService;
+    private final PasswordEncoder passwordEncoder;
 
-    public AuthService(UsuarioRepository usuarioRepository, AuthenticationManager authenticationManager, TokenService tokenService) {
+    public AuthService(UsuarioRepository usuarioRepository, AuthenticationManager authenticationManager, TokenService tokenService, PasswordEncoder passwordEncoder) {
         this.usuarioRepository = usuarioRepository;
         this.authenticationManager = authenticationManager;
         this.tokenService = tokenService;
-    }
-
-    @Override
-    public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
-        return usuarioRepository.findByEmail(username);
+        this.passwordEncoder = passwordEncoder;
     }
 
     public AuthResponseDTO login(AuthRequestDTO dados) {
@@ -45,7 +39,7 @@ public class AuthService implements UserDetailsService {
     }
 
     public AuthResponseDTO register(UsuarioCreateDTO dados) {
-        String encryptedPassword = new BCryptPasswordEncoder().encode(dados.senha());
+        String encryptedPassword = passwordEncoder.encode(dados.senha());
         Usuario usuario = new Usuario(dados.nome(), dados.email(), encryptedPassword);
         usuario.setRole(UsuarioRole.USER);
         usuarioRepository.save(usuario);

@@ -2,6 +2,7 @@
   min-height: 100%;
   box-sizing: border-box;
   border: 1px solid #114dbb;
+  border-top: 0;
   background: #fff;
 }
 
@@ -10,23 +11,24 @@
   z-index: 5;
   top: 0;
   display: flex;
-  height: 42px;
+  height: 60px;
   align-items: center;
   justify-content: flex-end;
-  gap: 8px;
-  padding: 7px 12px;
-  background: #fff;
+  gap: 12px;
+  padding: 8px 18px;
+  background: transparent;
+  border-top: 1px solid #114dbb;
 }
 
 .candidaturas-page .action-button {
   display: grid;
-  width: 24px;
-  height: 24px;
-  flex: 0 0 24px;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 44px;
   place-items: center;
-  padding: 3px;
+  padding: 6px;
   border: 0;
-  border-radius: 7px;
+  border-radius: 10px;
   cursor: pointer;
 }
 
@@ -36,20 +38,20 @@
 
 .candidaturas-page .action-button img {
   display: block;
-  width: 18px;
-  height: 18px;
+  width: 30px;
+  height: 30px;
   filter: brightness(0) invert(1);
 }
 
 .candidaturas-page .view-switch {
   position: relative;
   display: grid;
-  width: 52px;
-  height: 24px;
-  grid-template-columns: repeat(2, 24px);
+  width: 88px;
+  height: 44px;
+  grid-template-columns: repeat(2, 40px);
   padding: 2px;
   border: 1px solid #4384f5;
-  border-radius: 8px;
+  border-radius: 12px;
   background: #fff;
 }
 
@@ -57,34 +59,34 @@
   position: absolute;
   top: 2px;
   left: 2px;
-  width: 23px;
-  height: 18px;
-  border-radius: 5px;
+  width: 40px;
+  height: 38px;
+  border-radius: 9px;
   background: #4384f5;
   transition: transform 180ms ease;
 }
 
 .candidaturas-page .view-switch--list .view-switch-indicator {
-  transform: translateX(24px);
+  transform: translateX(40px);
 }
 
 .candidaturas-page .view-switch-option {
   z-index: 1;
   display: grid;
-  width: 24px;
-  height: 18px;
+  width: 40px;
+  height: 38px;
   place-items: center;
-  padding: 2px;
+  padding: 5px;
   border: 0;
-  border-radius: 5px;
+  border-radius: 9px;
   background: transparent;
   cursor: pointer;
 }
 
 .candidaturas-page .view-switch-option img {
   display: block;
-  width: 15px;
-  height: 15px;
+  width: 26px;
+  height: 26px;
 }
 
 .candidaturas-page .view-switch-option[aria-pressed="true"] img {
