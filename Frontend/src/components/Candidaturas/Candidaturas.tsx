@@ -3,7 +3,7 @@ import { useCallback, useEffect, useState } from "react"
 import { useOutletContext } from "react-router-dom"
 import { Card } from "../../components/UI/Card/Card"
 import { CreateModal } from "../../components/UI/CreateModal/CreateModal"
-import { DetailModal } from "../UI/detailModal/DetailModal"
+import { DetailModal } from "../UI/DetailModal/DetailModal"
 import type { candidaturaData } from "../../interfaces/candidaturaData"
 import type { HomeLayoutOutletContext } from "../HomeLayout/HomeLayout"
 import { statusMap } from "../../util/statusMap"
@@ -128,6 +128,7 @@ export function Candidaturas(){
 
             {activeModal === "detail" && selectedCandidatura && (
                 <DetailModal
+                    setActiveModal={setActiveModal}
                     titulo={selectedCandidatura.titulo}
                     empresa={selectedCandidatura.empresa}
                     data={selectedCandidatura.dataAplicacao.split("T")[0]}

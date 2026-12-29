@@ -35,10 +35,14 @@ export function ConfirmPopup({candidatura, onClick, onClose, onCloseParent, show
     return(
         <div className={styles.overlay}>
             <div className={styles.container}>
-                <h2>Deletar candidatura?</h2>
+                <div className={styles.PopUpText}>
+                    <h2>Deletar candidatura?</h2>
+                    <p>A candidatura {candidatura.titulo} será deletada permanentemente.</p>
+                </div>
+                
                 <div className={styles.buttons}>
-                    <button className={styles.confirmBtn} onClick={handleDelete}>Sim</button>
-                    <button className={styles.cancelBtn} onClick={onClose}>Não</button>
+                    <button className={styles.cancelBtn} onClick={onClose}>Cancelar</button>
+                    <button className={styles.confirmBtn} onClick={handleDelete}>Deletar</button>
                 </div>
             </div>
         </div>

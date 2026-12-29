@@ -62,45 +62,41 @@ export function CreateModal({onClose, onCreate, showToast}: CreateModalProps){
                     
                     <div className="CreateModal-Content">
                         <form onSubmit={handleSubmit}>
-                        <div className={styles.formModal}>
-                            <div className={styles.textFields}>
-                                <input type="text" id="titulo" placeholder="Titulo" value={titulo} onChange={(e) => setTitulo(e.target.value)}/>
-                                <input id="empresa" type="text" placeholder="Empresa" value={empresa} onChange={(e) => setEmpresa(e.target.value)}/>
-                                <input id="area" type="text" placeholder="Área" value={area} onChange={(e) => setArea(e.target.value)}/>
+                            <div className={styles.formModal}>
+                                <div className={styles.textFields}>
+                                    <input type="text" id="titulo" placeholder="Titulo" value={titulo} onChange={(e) => setTitulo(e.target.value)}/>
+                                    <input id="empresa" type="text" placeholder="Empresa" value={empresa} onChange={(e) => setEmpresa(e.target.value)}/>
+                                    <input id="area" type="text" placeholder="Área" value={area} onChange={(e) => setArea(e.target.value)}/>
+                                </div>
+
+                                <div className={styles.dropdownFields}>
+                                    <select id="dropdown-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}>
+                                        <option value="">Modalidade</option>
+                                        <option value="internship">Estágio</option>
+                                        <option value="junior">Júnior</option>
+                                        <option value="midlevel">Pleno</option>
+                                        <option value="senior">Sênior</option>
+                                        <option value="other">Outro</option>
+                                    </select>
+                                    
+                                    <select id="dropdown-status" value={status} onChange={(e) => setStatus(e.target.value)}>
+                                        <option value="">Status</option>
+                                        <option value="interest">Interesse</option>
+                                        <option value="pending">Pendente</option>
+                                        <option value="hired">Contratado</option>
+                                        <option value="rejected">Rejeitado</option>
+                                        <option value="withdrawn">Desistido</option>
+                                    </select>
+
+                                    <input type="date" id="application-date" value={data} onChange={(e) => setData(e.target.value)}/> 
+                                </div>
+
                             </div>
-
-                            <div className={styles.dropdownFields}>
-                                <select id="dropdown-tipo" value={tipo} onChange={(e) => setTipo(e.target.value)}>
-                                    <option value="">Modalidade</option>
-                                    <option value="internship">Estágio</option>
-                                    <option value="junior">Júnior</option>
-                                    <option value="midlevel">Pleno</option>
-                                    <option value="senior">Sênior</option>
-                                    <option value="other">Outro</option>
-                                </select>
-                                
-                                <select id="dropdown-status" value={status} onChange={(e) => setStatus(e.target.value)}>
-                                    <option value="">Status</option>
-                                    <option value="interest">Interesse</option>
-                                    <option value="pending">Pendente</option>
-                                    <option value="hired">Contratado</option>
-                                    <option value="rejected">Rejeitado</option>
-                                    <option value="withdrawn">Desistido</option>
-                                </select>
-
-                                <input type="date" id="application-date" value={data} onChange={(e) => setData(e.target.value)}/> 
-                            </div>
-
                             
-                        </div>
-                        
-                        <textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} rows={5} cols={30} maxLength={500} placeholder="Detalhes da vaga..."></textarea>
-
-                        <div>
+                            <textarea value={descricao} onChange={(e) => setDescricao(e.target.value)} rows={5} cols={30} maxLength={500} placeholder="Detalhes da vaga..."></textarea>
                             <button className={styles.Cancelbtn} onClick={onClose}>Cancelar</button>
                             <button className={styles.CreateModalbtn} type="submit">Salvar</button>
-                        </div>
-                    </form>
+                        </form>
                     </div>
                 </div>
             </div>
