@@ -17,8 +17,6 @@ export function Login(){
     const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    console.log("1. Iniciando login")
-
     try {
         const response = await axios.post("http://localhost:8080/auth/login",{ email, senha })
         const { token } = response.data
