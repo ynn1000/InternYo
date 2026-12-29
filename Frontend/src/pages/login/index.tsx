@@ -14,24 +14,25 @@ export function Login(){
     const [senha, setSenha] = useState("")
     const [mostrarSenha, setMostrarSenha] = useState(false)
 
-    const handleLogin = async (e : React.FormEvent) => {
-        e.preventDefault()
+    const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault()
 
-        try {
-            const response = await axios.post("http://localhost:8080/auth/login", {email, senha})
-            const { token } = response.data;
-            localStorage.setItem("token", token)
+    console.log("1. Iniciando login")
 
-            setEmail("")
-            setSenha("")
+    try {
+        const response = await axios.post("http://localhost:8080/auth/login",{ email, senha })
+        const { token } = response.data
+        localStorage.setItem("token", token)
 
-            window.location.href = "/home"
-        }
-        catch (erro: unknown){
-            console.error(erro)
-        } 
+        setEmail("")
+        setSenha("")
 
+        window.location.href = "/home"
     }
+    catch (erro: unknown) {
+        console.error(erro)
+    }
+}
 
     return(
         <main className="login-page">

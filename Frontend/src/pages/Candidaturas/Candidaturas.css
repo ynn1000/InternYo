@@ -1,0 +1,138 @@
+.candidaturas-page {
+  min-height: 100%;
+  box-sizing: border-box;
+  border: 1px solid #114dbb;
+  background: #fff;
+}
+
+.candidaturas-page .action-buttons {
+  position: sticky;
+  z-index: 5;
+  top: 0;
+  display: flex;
+  height: 42px;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 7px 12px;
+  background: #fff;
+}
+
+.candidaturas-page .action-button {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 24px;
+  place-items: center;
+  padding: 3px;
+  border: 0;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.candidaturas-page .action-button--edit {
+  background: #4384f5;
+}
+
+.candidaturas-page .action-button img {
+  display: block;
+  width: 18px;
+  height: 18px;
+  filter: brightness(0) invert(1);
+}
+
+.candidaturas-page .view-switch {
+  position: relative;
+  display: grid;
+  width: 52px;
+  height: 24px;
+  grid-template-columns: repeat(2, 24px);
+  padding: 2px;
+  border: 1px solid #4384f5;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.candidaturas-page .view-switch-indicator {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 23px;
+  height: 18px;
+  border-radius: 5px;
+  background: #4384f5;
+  transition: transform 180ms ease;
+}
+
+.candidaturas-page .view-switch--list .view-switch-indicator {
+  transform: translateX(24px);
+}
+
+.candidaturas-page .view-switch-option {
+  z-index: 1;
+  display: grid;
+  width: 24px;
+  height: 18px;
+  place-items: center;
+  padding: 2px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.candidaturas-page .view-switch-option img {
+  display: block;
+  width: 15px;
+  height: 15px;
+}
+
+.candidaturas-page .view-switch-option[aria-pressed="true"] img {
+  filter: brightness(0) invert(1);
+}
+
+.candidaturas-page .action-button:focus-visible,
+.candidaturas-page .view-switch-option:focus-visible {
+  outline: 2px solid #194bb8;
+  outline-offset: 2px;
+}
+
+.candidaturas-page .card-grid {
+  display: grid;
+  padding: 0 26px 24px;
+}
+
+.candidaturas-page .card-grid--grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.candidaturas-page .card-grid--list {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 760px) {
+  .candidaturas-page .card-grid--grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 560px) {
+  .candidaturas-page .card-grid {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .candidaturas-page .card-grid--grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .candidaturas-page .view-switch-indicator {
+    transition: none;
+  }
+}
