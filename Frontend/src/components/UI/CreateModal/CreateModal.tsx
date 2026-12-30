@@ -33,7 +33,7 @@ export function CreateModal({onClose, onCreate, showToast}: CreateModalProps){
         }
 
         try{
-            const request = await axios.post("http://localhost:8080/candidaturas", candidatura, {
+            await axios.post("http://localhost:8080/candidaturas", candidatura, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }

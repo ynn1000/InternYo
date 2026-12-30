@@ -15,7 +15,7 @@ export function ConfirmPopup({candidatura, onClick, onClose, onCloseParent, show
         const token = localStorage.getItem("token")
 
         try{
-            const response = await axios.delete(`http://localhost:8080/candidaturas/${candidatura.id}`, {
+            await axios.delete(`http://localhost:8080/candidaturas/${candidatura.id}`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }

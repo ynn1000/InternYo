@@ -37,7 +37,7 @@ export function EditModal({onClose, onEdit, showToast, candidatura} : EditModalP
         }
 
         try{
-           const request = await axios.patch(`http://localhost:8080/candidaturas/${candidatura.id}`, updatedCandidatura, {
+           await axios.patch(`http://localhost:8080/candidaturas/${candidatura.id}`, updatedCandidatura, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }
