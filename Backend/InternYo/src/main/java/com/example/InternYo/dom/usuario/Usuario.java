@@ -34,6 +34,7 @@ public class Usuario implements UserDetails {
     @Column(nullable = false,updatable = false)
     private LocalDateTime criacao;
 
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private UsuarioRole role;
 
