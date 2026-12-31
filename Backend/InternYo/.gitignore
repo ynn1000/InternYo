@@ -32,4 +32,8 @@ build/
 ### VS Code ###
 .vscode/
 
-src/main/resources/application.properties
+src/main/resources/env-application.properties
+.neon
+node_modules/
+.env.local
+src/main/java/geradorSenha.java
