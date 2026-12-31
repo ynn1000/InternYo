@@ -33,7 +33,7 @@ export function CreateModal({onClose, onCreate, showToast}: CreateModalProps){
         }
 
         try{
-            await axios.post("http://localhost:8080/candidaturas", candidatura, {
+            await axios.post(`${import.meta.env.VITE_API_URL}/candidaturas`, candidatura, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }

@@ -15,7 +15,7 @@ async function fetchCandidaturas(): Promise<candidaturaData[]> {
     const token = localStorage.getItem("token")
     if (!token) return []
 
-    const response = await axios.get<candidaturaData[]>("http://localhost:8080/candidaturas", {
+    const response = await axios.get<candidaturaData[]>(`${import.meta.env.VITE_API_URL}/candidaturas`, {
         headers: {
             Authorization: `Bearer ${token}`
         }

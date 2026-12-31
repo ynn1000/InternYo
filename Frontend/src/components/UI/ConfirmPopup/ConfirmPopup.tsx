@@ -15,7 +15,7 @@ export function ConfirmPopup({candidatura, onClick, onClose, onCloseParent, show
         const token = localStorage.getItem("token")
 
         try{
-            await axios.delete(`http://localhost:8080/candidaturas/${candidatura.id}`, {
+            await axios.delete(`${import.meta.env.VITE_API_URL}/candidaturas/${candidatura.id}`, {
                 headers: {
                     Authorization: `Bearer ${token}`
                 }

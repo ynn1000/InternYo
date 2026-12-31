@@ -15,7 +15,7 @@ export function Register(){
         e.preventDefault()
 
         try {
-            const response = await axios.post("http://localhost:8080/auth/register", {nome, email, senha})
+            const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/register`, {nome, email, senha})
             const { token } = response.data;
             localStorage.setItem("token", token)
 
