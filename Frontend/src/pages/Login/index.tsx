@@ -13,9 +13,11 @@ export function Login(){
     const [email, setEmail] = useState("")
     const [senha, setSenha] = useState("")
     const [mostrarSenha, setMostrarSenha] = useState(false)
+    const [erroLogin, setErroLogin] = useState("")
 
     const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault()
+    setErroLogin("")
 
     try {
         const response = await axios.post(`${import.meta.env.VITE_API_URL}/auth/login`,{ email, senha })
@@ -28,7 +30,11 @@ export function Login(){
         window.location.href = "/home"
     }
     catch (erro: unknown) {
-        console.error(erro)
+        setErroLogin(
+            axios.isAxiosError(erro) && erro.response?.status === 429
+                ? "Muitas tentativas. Aguarde e tente novamente."
+                : "Email ou senha inválidos."
+        )
     }
 }
 
@@ -107,6 +113,7 @@ export function Login(){
                             Não possui uma conta?
                             <Link to="/auth/register">Clique aqui!</Link>
                         </p>
+                        {erroLogin && <p className="login-error" role="alert">{erroLogin}</p>}
                     </form>
                 </div>
             </section>

@@ -4,12 +4,15 @@ import com.example.InternYo.dom.auth.dtos.AuthRequestDTO;
 import com.example.InternYo.dom.auth.dtos.AuthResponseDTO;
 import com.example.InternYo.dom.usuario.dtos.UsuarioCreateDTO;
 import jakarta.validation.Valid;
+import org.springframework.security.core.AuthenticationException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("auth")
@@ -21,9 +24,14 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public ResponseEntity<AuthResponseDTO> login(@RequestBody @Valid AuthRequestDTO dados){
-        AuthResponseDTO feedback = authService.login(dados);
-        return ResponseEntity.ok(feedback);
+    public ResponseEntity<?> login(@RequestBody @Valid AuthRequestDTO dados){
+        try {
+            AuthResponseDTO feedback = authService.login(dados);
+            return ResponseEntity.ok(feedback);
+        } catch (AuthenticationException exception) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body(Map.of("message", "Email ou senha inválidos."));
+        }
     }
 
     @PostMapping("/register")

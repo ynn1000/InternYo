@@ -137,6 +137,27 @@ body:has(.login-page) {
   margin-inline: auto;
 }
 
+.login-error {
+  width: fit-content;
+  max-width: 96%;
+  align-self: center;
+  margin: 0;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background-color: #fff;
+  color: #b42318;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-align: center;
+  animation: login-error-shake 420ms ease-in-out;
+}
+
+@keyframes login-error-shake {
+  0%, 100% { transform: translateX(0); }
+  20%, 60% { transform: translateX(-4px); }
+  40%, 80% { transform: translateX(4px); }
+}
+
 .login-form input {
   width: 100%;
   min-height: clamp(46px, 6vh, 60px);
@@ -385,7 +406,9 @@ body:has(.login-page) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .login-submit {
+  .login-submit,
+  .login-error {
     transition: none;
+    animation: none;
   }
 }

@@ -32,7 +32,7 @@ build/
 ### VS Code ###
 .vscode/
 
-src/main/resources/env-application.properties
+src/main/resources/application-local.properties
 .neon
 node_modules/
 .env.local
