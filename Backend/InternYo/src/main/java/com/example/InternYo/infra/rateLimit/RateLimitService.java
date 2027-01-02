@@ -1,3 +1,4 @@
+
 package com.example.InternYo.infra.rateLimit;
 
 import io.github.bucket4j.Bandwidth;
@@ -11,11 +12,13 @@ import java.util.concurrent.ConcurrentHashMap;
 
 @Service
 public class RateLimitService {
+
     private final Map<String, Bucket> buckets = new ConcurrentHashMap<>();
 
     public Bucket resolveBucket(String key, RateLimitType type) {
         String bucketKey = type.name() + ":" + key;
-        return buckets.computeIfAbsent(key, k -> createBucket(type));
+
+        return buckets.computeIfAbsent(bucketKey, k -> createBucket(type));
     }
 
     private Bucket createBucket(RateLimitType type) {
@@ -28,4 +31,3 @@ public class RateLimitService {
         return Bucket.builder().addLimit(limit).build();
     }
 }
-

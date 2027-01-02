@@ -1,3 +1,4 @@
+
 package com.example.InternYo.infra.rateLimit;
 
 import com.example.InternYo.dom.usuario.Usuario;
@@ -23,10 +24,14 @@ public class ThrottlingFilter extends OncePerRequestFilter {
     }
 
     @Override
-    protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
-        System.out.println("THROTTLING FILTER EXECUTED");
-        System.out.println("PATH: " + request.getServletPath());
+    protected void doFilterInternal(
+            HttpServletRequest request,
+            HttpServletResponse response,
+            FilterChain filterChain
+    ) throws ServletException, IOException {
+
         String path = request.getServletPath();
+
         RateLimitType type;
         String key;
 
@@ -39,8 +44,12 @@ public class ThrottlingFilter extends OncePerRequestFilter {
             key = request.getRemoteAddr();
 
         } else {
-            Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
-            if (authentication == null || !(authentication.getPrincipal() instanceof Usuario usuario)) {
+            Authentication authentication =
+                    SecurityContextHolder.getContext().getAuthentication();
+
+            if (authentication == null ||
+                    !(authentication.getPrincipal() instanceof Usuario usuario)) {
+
                 filterChain.doFilter(request, response);
                 return;
             }
@@ -49,18 +58,36 @@ public class ThrottlingFilter extends OncePerRequestFilter {
             key = usuario.getId().toString();
         }
 
+        System.out.println("========== RATE LIMIT DEBUG ==========");
+        System.out.println("METHOD: " + request.getMethod());
+        System.out.println("PATH: " + path);
+        System.out.println("TYPE: " + type);
+        System.out.println("REMOTE ADDR: " + request.getRemoteAddr());
+        System.out.println("INSTANCE: " +
+                System.identityHashCode(rateLimitService));
+        System.out.println("KEY: " + key);
+
         Bucket bucket = rateLimitService.resolveBucket(key, type);
 
-        System.out.println("TYPE: " + type);
-        System.out.println("TOKENS: " + bucket.getAvailableTokens());
-        if (bucket.tryConsume(1)) {
+        System.out.println("TOKENS BEFORE: " + bucket.getAvailableTokens());
+
+        boolean consumed = bucket.tryConsume(1);
+
+        System.out.println("CONSUMED: " + consumed);
+        System.out.println("TOKENS AFTER: " + bucket.getAvailableTokens());
+
+        if (consumed) {
             filterChain.doFilter(request, response);
         } else {
+            System.out.println("BLOCKED: HTTP 429");
+
             response.setStatus(429);
             response.setContentType("application/json");
             response.getWriter().write(
                     "{\"error\":\"Too many requests. Try again later.\"}"
             );
         }
+
+        System.out.println("======================================");
     }
 }
