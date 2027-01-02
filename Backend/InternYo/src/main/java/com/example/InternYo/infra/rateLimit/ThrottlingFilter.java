@@ -1,4 +1,3 @@
-
 package com.example.InternYo.infra.rateLimit;
 
 import com.example.InternYo.dom.usuario.Usuario;
@@ -37,11 +36,19 @@ public class ThrottlingFilter extends OncePerRequestFilter {
 
         if (path.equals("/auth/login")) {
             type = RateLimitType.LOGIN;
-            key = request.getRemoteAddr();
+            key = request.getHeader("CF-Connecting-IP");
+
+            if (key == null || key.isBlank()) {
+                key = request.getRemoteAddr();
+            }
 
         } else if (path.equals("/auth/register")) {
             type = RateLimitType.REGISTER;
-            key = request.getRemoteAddr();
+            key = request.getHeader("CF-Connecting-IP");
+
+            if (key == null || key.isBlank()) {
+                key = request.getRemoteAddr();
+            }
 
         } else {
             Authentication authentication =
