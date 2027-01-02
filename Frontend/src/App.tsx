@@ -5,7 +5,7 @@ import { Candidaturas } from './components/Candidaturas/Candidaturas'
 import { HomeLayout } from './components/HomeLayout/HomeLayout'
 
 const router = createBrowserRouter([
-  {path: '/', element: <Login />},
+  {path: '/', element: <Navigate to="/auth/login" replace />},
   {path:'/home', element: <HomeLayout />,
     children:[
       {index: true, element: <Navigate to="candidaturas" replace />},
