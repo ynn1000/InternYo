@@ -24,6 +24,8 @@ public class ThrottlingFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
+        System.out.println("THROTTLING FILTER EXECUTED");
+        System.out.println("PATH: " + request.getServletPath());
         String path = request.getServletPath();
         RateLimitType type;
         String key;
@@ -49,6 +51,8 @@ public class ThrottlingFilter extends OncePerRequestFilter {
 
         Bucket bucket = rateLimitService.resolveBucket(key, type);
 
+        System.out.println("TYPE: " + type);
+        System.out.println("TOKENS: " + bucket.getAvailableTokens());
         if (bucket.tryConsume(1)) {
             filterChain.doFilter(request, response);
         } else {
